@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplatStage Web-Player – Embed & .spv Test</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #070a10;
+        color: #f8fafc;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+      header {
+        padding: 10px 16px;
+        background: #0d131f;
+        border-bottom: 1px solid #1e293b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .actions { display: flex; gap: 8px; align-items: center; }
+      button, label.file-btn {
+        background: #162033;
+        color: #f8fafc;
+        border: 1px solid #29364f;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary { background: #ff6b00; border-color: transparent; }
+      main {
+        flex: 1;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .player-box {
+        flex: 1;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+      }
+      splat-stage {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>&lt;splat-stage&gt; Web-Player</strong>
+        <span style="color:#94a3b8;font-size:12px;margin-left:8px">Eigenständige Embed- & .spv-Testseite</span>
+      </div>
+      <div class="actions">
+        <button id="btn-demo" class="primary">Demo-Tour direkt starten</button>
+        <label class="file-btn">
+          .spv-Datei öffnen
+          <input id="file-input" type="file" accept=".spv,.zip" style="display:none" />
+        </label>
+        <select id="renderer-sel" style="background:#162033;color:#f8fafc;border:1px solid #29364f;border-radius:6px;padding:6px;font-size:12px">
+          <option value="spark">Spark 2.0 (WebGL2)</option>
+          <option value="playcanvas">PlayCanvas (WebGPU/WebGL2)</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <div id="drop-zone" class="player-box">
+        <splat-stage id="player" quality="auto" renderer="spark" brand-color="#FF6B00"></splat-stage>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

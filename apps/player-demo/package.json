@@ -1,0 +1,21 @@
+{
+  "name": "@splatstage/player-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@splatstage/core": "1.0.0",
+    "@splatstage/player": "1.0.0",
+    "@splatstage/renderer": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
